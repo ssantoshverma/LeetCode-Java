@@ -1,21 +1,20 @@
 class Solution {
-    public void solve(int index,List<Integer> current,List<List<Integer>> ans,int[]nums){
-        if(current.size()==nums.length || index==nums.length){
+    public void solve(int[] nums,int i,List<Integer> current,List<List<Integer>> ans){
+        if(i==nums.length|| current.size()==nums.length){
             ans.add(new ArrayList<>(current));
             return;
         }
-        // pick
-        current.add(nums[index]);
-        solve(index+1,current,ans,nums);
-        // backtrack
-        current.remove(current.size()-1);
-        // Not pick
-        solve(index+1,current,ans,nums);
+       current.add(nums[i]);
+       solve(nums,i+1,current,ans);
+       current.remove(current.size()-1);
+       solve(nums,i+1,current,ans);
     }
     public List<List<Integer>> subsets(int[] nums) {
       List<List<Integer>> ans=new ArrayList<>();
       List<Integer> current=new ArrayList<>();
-      solve(0,current,ans,nums);
+      int n=nums.length;
+    //   boolean[] visited=new boolean[n];
+      solve(nums,0,current,ans);
       return ans;  
     }
 }
